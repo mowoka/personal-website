@@ -62,9 +62,9 @@ export function Navbar() {
           className="flex items-center gap-2 font-bold text-xl tracking-tight text-[var(--text-primary)] transition-opacity hover:opacity-80"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--vue-green)] text-sm font-black text-white">
-            A
+            G
           </span>
-          <span>Alex Chen</span>
+          <span>Giofanny Mowoka</span>
         </a>
 
         {/* Desktop links */}
