@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
+/* ── Vue.js-inspired design tokens ─────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --vue-green: #42b883;
+  --vue-green-dark: #33a06f;
+  --vue-green-light: #6dcf9e;
+  --vue-navy: #35495e;
+  --vue-navy-dark: #273849;
+  --vue-navy-light: #4a6274;
+
+  /* Light theme */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafb;
+  --bg-tertiary: #eef2f5;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0f9f5;
+
+  --text-primary: #1a2332;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+  --text-accent: var(--vue-green);
+
+  --border-color: #e2e8f0;
+  --border-accent: var(--vue-green);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.10);
+  --shadow-accent: 0 4px 24px rgba(66, 184, 131, 0.20);
+
+  --navbar-bg: rgba(255, 255, 255, 0.85);
 }
 
+.dark {
+  /* Dark theme */
+  --bg-primary: #0f1923;
+  --bg-secondary: #162030;
+  --bg-tertiary: #1e2d3d;
+  --bg-card: #192434;
+  --bg-card-hover: #1e2d3d;
+
+  --text-primary: #e8f0f7;
+  --text-secondary: #a8c0d4;
+  --text-muted: #6b8ca8;
+  --text-accent: var(--vue-green);
+
+  --border-color: #243447;
+  --border-accent: var(--vue-green);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.30);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.40);
+  --shadow-accent: 0 4px 24px rgba(66, 184, 131, 0.25);
+
+  --navbar-bg: rgba(15, 25, 35, 0.85);
+}
+
+/* ── Tailwind v4 theme extension ─────────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Expose brand + semantic tokens as Tailwind color utilities */
+  --color-vue-green: var(--vue-green);
+  --color-vue-green-dark: var(--vue-green-dark);
+  --color-vue-green-light: var(--vue-green-light);
+  --color-vue-navy: var(--vue-navy);
+  --color-vue-navy-dark: var(--vue-navy-dark);
+  --color-vue-navy-light: var(--vue-navy-light);
+
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+  --color-bg-card: var(--bg-card);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-border: var(--border-color);
+
+  /* Shadow utilities */
+  --shadow-token-sm: var(--shadow-sm);
+  --shadow-token-md: var(--shadow-md);
+  --shadow-token-lg: var(--shadow-lg);
+  --shadow-token-accent: var(--shadow-accent);
+
+  /* Custom animations */
+  --animate-fade-in-up: fadeInUp 0.6s ease forwards;
+  --animate-fade-in: fadeIn 0.6s ease forwards;
+  --animate-pulse-green: pulse-green 2s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Keyframes ───────────────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(66, 184, 131, 0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(66, 184, 131, 0); }
+}
+
+/* ── Base styles ─────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--vue-green); border-radius: 3px; }
+
+/* ── Selection ───────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(66, 184, 131, 0.25);
+  color: var(--text-primary);
+}
+
+/* ── Gradient helpers ────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--vue-green) 0%, var(--vue-navy-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Animated underline ──────────────────────────────────────────────────── */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--vue-green);
+  transition: width 0.3s ease;
+}
+.link-underline:hover::after {
+  width: 100%;
 }
