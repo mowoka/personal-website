@@ -1,120 +1,146 @@
+import type { IconType } from "react-icons";
+import {
+  SiReact,
+  SiFlutter,
+  SiNextdotjs,
+  SiTypescript,
+  SiTailwindcss,
+  SiHtml5,
+  SiNodedotjs,
+  SiExpress,
+  SiWagtail,
+  SiPostgresql,
+  SiDocker,
+  SiVercel,
+  SiGit,
+  SiJest,
+  SiVitest,
+  SiFigma,
+  SiGitlab,
+  SiWordpress,
+  SiTrello,
+  SiBitbucket,
+  SiClaudecode,
+} from "react-icons/si";
+import { FaCss3Alt } from "react-icons/fa";
 import { SectionHeader } from "../ui/SectionHeader";
-import { Badge } from "../ui/Badge";
 
-interface SkillCategory {
-  label: string;
-  icon: string;
-  skills: string[];
+/* ── Data ──────────────────────────────────────────────────────────────── */
+
+interface Tech {
+  name: string;
+  icon: IconType;
+  /** Brand colour. Omit for black/white logos so they follow the theme text colour. */
+  color?: string;
 }
 
-const skillCategories: SkillCategory[] = [
+interface StackGroup {
+  label: string;
+  stack: Tech[];
+}
+
+const stackGroups: StackGroup[] = [
   {
     label: "Frontend",
-    icon: "🖥️",
-    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Redux", "Vue.js", "HTML5", "CSS3"],
+    stack: [
+      { name: "React", icon: SiReact, color: "#61DAFB" },
+      { name: "React Native", icon: SiReact, color: "#61DAFB" },
+      { name: "Flutter", icon: SiFlutter, color: "#2496ED" },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Wordpress", icon: SiWordpress },
+      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+      { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
+      { name: "CSS3", icon: FaCss3Alt, color: "#1572B6" },
+    ],
   },
   {
     label: "Backend",
-    icon: "⚙️",
-    skills: ["Node.js", "Express", "NestJS", "REST APIs", "GraphQL", "PostgreSQL", "MongoDB", "Redis"],
+    stack: [
+      { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
+      { name: "Express", icon: SiExpress },
+      { name: "Wagtail", icon: SiWagtail, color: "#C21325" },
+      { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+    ],
   },
   {
     label: "Cloud & DevOps",
-    icon: "☁️",
-    skills: ["AWS", "Docker", "Kubernetes", "CI/CD", "GitHub Actions", "Vercel", "Terraform", "Linux"],
+    stack: [
+      { name: "Docker", icon: SiDocker, color: "#2496ED" },
+      { name: "Vercel", icon: SiVercel },
+    ],
   },
   {
-    label: "Tools & Practices",
-    icon: "🛠️",
-    skills: ["Git", "Jest", "Vitest", "Playwright", "Figma", "Agile/Scrum", "Code Review", "TDD"],
+    label: "Tools & Testing",
+    stack: [
+      { name: "Git", icon: SiGit, color: "#F05032" },
+      { name: "SiGitlab", icon: SiGitlab, color: "#F05032" },
+      { name: "Jest", icon: SiJest, color: "#C21325" },
+      { name: "Vitest", icon: SiVitest, color: "#6E9F18" },
+      { name: "Figma", icon: SiFigma, color: "#F24E1E" },
+      { name: "Trello", icon: SiTrello, color: "#3178C6" },
+      { name: "Bitbucket", icon: SiBitbucket, color: "#6E9F18" },
+      { name: "Claude Code Agent", icon: SiClaudecode, color: "#F05032" },
+    ],
   },
 ];
 
-interface ProficiencyItem {
-  name: string;
-  level: number;
-}
+/* ── Tile ──────────────────────────────────────────────────────────────── */
 
-const topSkills: ProficiencyItem[] = [
-  { name: "React / Next.js", level: 95 },
-  { name: "TypeScript", level: 90 },
-  { name: "Node.js", level: 85 },
-  { name: "PostgreSQL", level: 80 },
-  { name: "AWS / Cloud", level: 75 },
-  { name: "Docker / DevOps", level: 72 },
-];
-
-function ProficiencyBar({ name, level }: ProficiencyItem) {
+function TechTile({ name, icon: Icon, color }: Tech) {
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex justify-between items-center">
-        <span className="text-sm font-medium text-[var(--text-secondary)]">{name}</span>
-        <span className="text-xs font-semibold text-[var(--vue-green)]">{level}%</span>
-      </div>
-      <div className="h-1.5 w-full rounded-full overflow-hidden bg-[var(--bg-tertiary)]">
-        {/* width is dynamic — must stay inline */}
-        <div
-          className="h-full rounded-full transition-all duration-700"
-          style={{
-            width: `${level}%`,
-            background:
-              "linear-gradient(90deg, var(--vue-green) 0%, var(--vue-navy-light) 100%)",
-          }}
-        />
-      </div>
-    </div>
+    <li className="group flex flex-col items-center gap-3 rounded-xl border border-transparent p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-accent)] hover:bg-[var(--bg-card-hover)] hover:shadow-[var(--shadow-accent)]">
+      <Icon
+        aria-hidden="true"
+        className="h-12 w-12 text-[var(--text-primary)] transition-transform duration-300 group-hover:scale-110"
+        /* brand colour is per-item data — must stay inline */
+        style={color ? { color } : undefined}
+      />
+      <span className="text-center text-sm leading-tight font-semibold text-[var(--text-secondary)] transition-colors group-hover:text-[var(--text-primary)]">
+        {name}
+      </span>
+    </li>
   );
 }
 
+/* ── Section ───────────────────────────────────────────────────────────── */
+
 export function Skills() {
   return (
-    <section
-      id="skills"
-      className="py-24 bg-[var(--bg-primary)]"
-    >
+    <section id="skills" className="bg-[var(--bg-primary)] py-24">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
-          eyebrow="Technical Skills"
+          eyebrow="Tech Stack"
           title="What I work with"
-          subtitle="A broad toolkit built over 5 years across startups and scale-ups."
+          subtitle="The tools I use day to day, built up over 5 years across startups and scale-ups."
         />
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Proficiency bars */}
-          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] shadow-[var(--shadow-sm)] p-8">
-            <h3 className="text-base font-bold mb-6 text-[var(--text-primary)]">
-              Core Proficiencies
-            </h3>
-            <div className="flex flex-col gap-5">
-              {topSkills.map((skill) => (
-                <ProficiencyBar key={skill.name} {...skill} />
-              ))}
-            </div>
-          </div>
-
-          {/* Category badge grids */}
-          <div className="flex flex-col gap-5">
-            {skillCategories.map((cat) => (
-              <div
-                key={cat.label}
-                className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] shadow-[var(--shadow-sm)] p-5 transition-all duration-300 hover:-translate-y-0.5"
-              >
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="text-lg" aria-hidden="true">{cat.icon}</span>
-                  <h3 className="text-sm font-bold text-[var(--text-primary)]">
-                    {cat.label}
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {cat.skills.map((skill) => (
-                    <Badge key={skill} variant="accent">
-                      {skill}
-                    </Badge>
-                  ))}
-                </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          {stackGroups.map((group) => (
+            <div
+              key={group.label}
+              className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 shadow-[var(--shadow-sm)]"
+            >
+              <div className="mb-4 flex items-center gap-3">
+                <span
+                  className="h-5 w-1 rounded-full bg-[var(--vue-green)]"
+                  aria-hidden="true"
+                />
+                <h3 className="text-sm font-bold tracking-wider text-[var(--text-primary)] uppercase">
+                  {group.label}
+                </h3>
+                <span className="ml-auto text-xs font-medium text-[var(--text-muted)]">
+                  {group.stack.length} tools
+                </span>
               </div>
-            ))}
-          </div>
+
+              <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                {group.stack.map((tech) => (
+                  <TechTile key={tech.name} {...tech} />
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -14,14 +14,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Alex Chen — Full-Stack Software Engineer",
+  title: "Giofanny Mowoka — Full-Stack Software Developer",
   description:
     "Portfolio of Alex Chen, a full-stack software engineer with 5 years of experience building performant, scalable web applications.",
-  keywords: ["software engineer", "full-stack", "React", "Next.js", "TypeScript", "portfolio"],
-  authors: [{ name: "Alex Chen" }],
+  keywords: [
+    "software Developer",
+    "full-stack",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "portfolio",
+  ],
+  authors: [{ name: "Giofanny Mowoka" }],
   openGraph: {
-    title: "Alex Chen — Full-Stack Software Engineer",
-    description: "Portfolio of Alex Chen, full-stack software engineer.",
+    title: "Giofanny Mowoka — Full-Stack Software Developer",
+    description: "Portfolio of Alex Chen, full-stack software developer.",
     type: "website",
   },
 };
@@ -36,7 +43,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

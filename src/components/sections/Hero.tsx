@@ -42,15 +42,14 @@ export function Hero() {
               Giofanny Mowoka
             </h1>
             <h2 className="text-2xl font-semibold sm:text-3xl">
-              <span className="text-[var(--text-secondary)]">Full-Stack </span>
               <span className="gradient-text">Software Developer</span>
             </h2>
           </div>
 
           <p className="max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
-            5+ years crafting scalable web applications for agency clients.
-            Problem solver focused on clean code, robust system design, and
-            responsive interfaces.
+            5+ years crafting scalable web & mobile applications for clients.
+            Problem solver focused on client business, clean code, robust system
+            design, and responsive interfaces.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 pt-2">
