@@ -21,6 +21,8 @@ import {
   SiTrello,
   SiBitbucket,
   SiClaudecode,
+  SiPayloadcms,
+  SiMysql,
 } from "react-icons/si";
 import { FaCss3Alt } from "react-icons/fa";
 import { SectionHeader } from "../ui/SectionHeader";
@@ -59,8 +61,10 @@ const stackGroups: StackGroup[] = [
     stack: [
       { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
       { name: "Express", icon: SiExpress },
-      { name: "Wagtail", icon: SiWagtail, color: "#C21325" },
+      { name: "Payload CMS", icon: SiPayloadcms },
+      { name: "Wagtail CMS", icon: SiWagtail, color: "#C21325" },
       { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+      { name: "MySQL", icon: SiMysql },
     ],
   },
   {
