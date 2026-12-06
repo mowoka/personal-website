@@ -26,7 +26,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-all duration-200 ${variantClasses[variant]} ${className}`}
+      className={`text-vue-green border-vue-green inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-all duration-200 ${variantClasses[variant]} ${className}`}
     >
       {children}
     </span>
