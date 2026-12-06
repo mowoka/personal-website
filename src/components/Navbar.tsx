@@ -7,7 +7,6 @@ const navLinks = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -49,35 +48,35 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[var(--navbar-bg)] backdrop-blur-[16px] border-b border-[var(--border-color)] shadow-[var(--shadow-sm)]"
-          : "bg-transparent border-b border-transparent"
+          ? "border-b border-[var(--border-color)] bg-[var(--navbar-bg)] shadow-[var(--shadow-sm)] backdrop-blur-[16px]"
+          : "border-b border-transparent bg-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         {/* Logo */}
         <a
           href="#"
-          className="flex items-center gap-2 font-bold text-xl tracking-tight text-[var(--text-primary)] transition-opacity hover:opacity-80"
+          className="flex items-center gap-2 text-xl font-bold tracking-tight text-[var(--text-primary)] transition-opacity hover:opacity-80"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--vue-green)] text-sm font-black text-white">
-            G
+            GM
           </span>
           <span>Giofanny Mowoka</span>
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-1">
+        <ul className="hidden items-center gap-1 md:flex">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.replace("#", "");
             return (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 hover:text-[var(--vue-green)] ${
+                  className={`relative rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 hover:text-[var(--vue-green)] ${
                     isActive
-                      ? "text-[var(--vue-green)] bg-[rgba(66,184,131,0.08)]"
+                      ? "bg-[rgba(66,184,131,0.08)] text-[var(--vue-green)]"
                       : "text-[var(--text-secondary)]"
                   }`}
                 >
@@ -94,13 +93,13 @@ export function Navbar() {
           {/* Mobile hamburger */}
           <button
             onClick={() => setMenuOpen((o) => !o)}
-            className="flex md:hidden h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-tertiary)] transition-all"
+            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-tertiary)] transition-all md:hidden"
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
             <span
               className={`block h-0.5 w-5 rounded bg-[var(--text-secondary)] transition-all duration-300 ${
-                menuOpen ? "rotate-45 translate-x-[1px] translate-y-[8px]" : ""
+                menuOpen ? "translate-x-[1px] translate-y-[8px] rotate-45" : ""
               }`}
             />
             <span
@@ -110,7 +109,9 @@ export function Navbar() {
             />
             <span
               className={`block h-0.5 w-5 rounded bg-[var(--text-secondary)] transition-all duration-300 ${
-                menuOpen ? "-rotate-45 translate-x-[1px] -translate-y-[8px]" : ""
+                menuOpen
+                  ? "translate-x-[1px] -translate-y-[8px] -rotate-45"
+                  : ""
               }`}
             />
           </button>
@@ -119,17 +120,19 @@ export function Navbar() {
 
       {/* Mobile menu */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-300 bg-[var(--navbar-bg)] backdrop-blur-[16px] ${
-          menuOpen ? "max-h-80 border-t border-[var(--border-color)]" : "max-h-0"
+        className={`overflow-hidden bg-[var(--navbar-bg)] backdrop-blur-[16px] transition-all duration-300 md:hidden ${
+          menuOpen
+            ? "max-h-80 border-t border-[var(--border-color)]"
+            : "max-h-0"
         }`}
       >
-        <ul className="flex flex-col px-6 py-4 gap-1">
+        <ul className="flex flex-col gap-1 px-6 py-4">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="block px-4 py-3 text-sm font-medium rounded-lg text-[var(--text-secondary)] transition-all duration-200 hover:text-[var(--vue-green)] hover:bg-[rgba(66,184,131,0.08)]"
+                className="block rounded-lg px-4 py-3 text-sm font-medium text-[var(--text-secondary)] transition-all duration-200 hover:bg-[rgba(66,184,131,0.08)] hover:text-[var(--vue-green)]"
               >
                 {link.label}
               </a>
